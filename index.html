@@ -3,28 +3,219 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lucky Draw Roller</title>
+    <title>Lucky Draw</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&display=swap');
+      
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #3B82F6;
+        animation: confetti-fall 3s linear infinite;
+      }
+      
+      .confetti:nth-child(odd) {
+        background: #60A5FA;
+        animation-delay: 0.5s;
+      }
+      
+      .confetti:nth-child(3n) {
+        background: #93C5FD;
+        animation-delay: 1s;
+      }
+      
+      .confetti:nth-child(4n) {
+        background: #DBEAFE;
+        animation-delay: 1.5s;
+      }
+      
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      
+      .led-border {
+        position: relative;
+        background: linear-gradient(45deg, #1E40AF, #3B82F6, #60A5FA, #3B82F6);
+        background-size: 400% 400%;
+        animation: led-glow 2s ease-in-out infinite alternate;
+        padding: 4px;
+        border-radius: 12px;
+      }
+      
+      @keyframes led-glow {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 100% 50%;
+        }
+      }
+      
+      .led-dots {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 12px;
+        background-image: 
+          radial-gradient(circle at 10px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 30px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 50px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 70px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 90px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 110px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 130px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 150px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 170px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 190px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 210px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 230px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 250px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 270px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 290px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 310px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 330px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 350px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 370px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 390px 10px, white 2px, transparent 2px),
+          radial-gradient(circle at 10px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 30px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 50px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 70px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 90px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 110px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 130px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 150px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 170px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 190px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 210px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 230px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 250px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 270px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 290px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 310px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 330px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 350px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 370px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 390px 50px, white 2px, transparent 2px),
+          radial-gradient(circle at 10px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 30px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 50px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 70px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 90px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 110px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 130px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 150px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 170px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 190px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 210px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 230px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 250px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 270px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 290px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 310px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 330px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 350px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 370px 90px, white 2px, transparent 2px),
+          radial-gradient(circle at 390px 90px, white 2px, transparent 2px);
+        background-size: 20px 40px;
+        animation: led-blink 1s ease-in-out infinite alternate;
+      }
+      
+      @keyframes led-blink {
+        0% { opacity: 0.7; }
+        100% { opacity: 1; }
+      }
+      
+      .number-display {
+        font-family: 'Fredoka One', cursive;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        animation: number-glow 0.5s ease-in-out;
+      }
+      
+      @keyframes number-glow {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      
+      .draw-button {
+        background: linear-gradient(45deg, #1E40AF, #3B82F6);
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        transition: all 0.3s ease;
+      }
+      
+      .draw-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+      }
+      
+      .draw-button:active {
+        transform: translateY(0);
+      }
+      
+      .winner-text {
+        animation: winner-celebration 2s ease-in-out infinite;
+      }
+      
+      @keyframes winner-celebration {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+    </style>
   </head>
 
-  <body class="bg-white flex flex-col items-center justify-center min-h-screen text-blue-900">
-    <div class="w-full max-w-md p-6 bg-white shadow-2xl rounded-2xl border border-blue-300 text-center">
-      <h1 class="text-3xl font-bold text-blue-700 mb-6">🎰 Lucky Draw</h1>
-
-      <!-- Rolling Number -->
-      <div id="numberDisplay"
-           class="text-5xl font-bold text-red-600 tracking-widest mb-6 select-none">
-        0000000
+  <body class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden" 
+        style="background: radial-gradient(circle at center, #1E40AF, #1E3A8A, #1E293B);">
+    
+    <!-- Confetti Container -->
+    <div id="confettiContainer" class="absolute inset-0 pointer-events-none"></div>
+    
+    <!-- Light Rays Effect -->
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-radial from-blue-300 to-transparent rounded-full"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="relative z-10 flex flex-col items-center">
+      <!-- Lucky Draw Title -->
+      <h1 class="text-6xl font-bold mb-8 text-white" 
+          style="font-family: 'Fredoka One', cursive; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); transform: perspective(500px) rotateX(10deg);">
+        Lucky Draw
+      </h1>
+      
+      <!-- Number Display Box -->
+      <div class="led-border mb-8">
+        <div class="led-dots"></div>
+        <div class="bg-white rounded-lg p-8 min-w-[400px] min-h-[120px] flex items-center justify-center">
+          <div id="numberDisplay" 
+               class="text-6xl font-bold text-gray-800 tracking-widest select-none number-display">
+            0000000
+          </div>
+        </div>
       </div>
-
+      
       <!-- Winner Display -->
-      <p id="winnerName" class="text-2xl font-semibold text-blue-700 mb-6"></p>
-
-      <!-- Control Button -->
-      <button id="toggleBtn"
-              class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition font-semibold text-lg">
-        Start
+      <div id="winnerName" class="text-3xl font-bold text-white mb-8 winner-text text-center"></div>
+      
+      <!-- Draw Button -->
+      <button id="toggleBtn" 
+              class="draw-button text-white px-12 py-4 rounded-xl font-bold text-xl">
+        Draw
       </button>
+      
+      <!-- Instructions -->
+      <p class="text-blue-200 text-sm mt-6 opacity-80">Press SPACEBAR or click Draw to start/stop</p>
     </div>
 
     <script src="app.js"></script>
